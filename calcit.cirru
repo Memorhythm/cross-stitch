@@ -20,6 +20,10 @@
                 button
                   {} (:style ui/button)
                     :on-click $ fn (e d!)
+                      hint-fn $ Fn respo.schema/RespoEvent
+                        Fn Op (-> Unit) (:features :io :state)
+                        -> Unit
+                        :features :io :state
                       d! $ Op :version
                   <> |Change
           :examples $ []
