@@ -20,7 +20,7 @@
                 button
                   {} (:style ui/button)
                     :on-click $ fn (e d!)
-                      hint-fn $ Fn respo.schema/RespoEvent
+                      fn-type $ Fn respo.schema/RespoEvent
                         Fn Op (-> Unit) (:features :io :state)
                         -> Unit
                         :features :io :state
@@ -55,7 +55,7 @@
                 sx $ + from-x cell-padding cell-margin
                 sy $ + from-y cell-padding cell-margin
                 mk-lines $ fn (prefix offset)
-                  hint-fn $ Fn String Number $ -> (List respo.schema/Element)
+                  fn-type $ Fn String Number $ -> (List respo.schema/Element)
                   expand-grid cell-size cell-size $ fn (a b)
                     create-element :line $ {}
                       :key $ str prefix a |: b
@@ -115,12 +115,11 @@
         'dispatch! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn dispatch! (raw-op)
             reset! *store $ updater @*store $ decode-map-as raw-op 'app.schema/Op
-            , &unit
+            render-app!
           :examples $ []
           :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :state)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! () (render-app!)
-            add-watch! *store :changes $ fn (s prev) (render-app!)
             browser/add-event-listener! |beforeunload $ fn (_event) (persist-storage!)
             println "|App started."
           :examples $ []
