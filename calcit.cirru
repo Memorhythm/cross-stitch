@@ -25,7 +25,7 @@
                         :features :io :state
                       d! $ Op :version
                   <> |Change
-          :schema $ quote $ Fn Store (-> respo.schema/Component)
+          :schema $ quote $ Fn Store (-> respo.schema/Component) (:features :io :state)
         'comp-field $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-field (metrics)
             create-element :svg
@@ -33,7 +33,7 @@
                 :style $ {} $ :cursor |none
               , & $ expand-grid (:grid-size metrics) (:grid-size metrics)
                 fn (x y) (comp-sudoku metrics x y)
-          :schema $ quote $ Fn Metrics (-> respo.schema/Component)
+          :schema $ quote $ Fn Metrics (-> respo.schema/Component) (:features :io :state)
         'comp-sudoku $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-sudoku (metrics x y)
             let
@@ -78,7 +78,7 @@
               create-element :g
                 {} $ :style $ {} (:cursor |none)
                 , & $ concat ([] rect-el) lines-a lines-b
-          :schema $ quote $ Fn Metrics Number Number (-> respo.schema/Component)
+          :schema $ quote $ Fn Metrics Number Number (-> respo.schema/Component) (:features :io :state)
       :ns $ %{} 'NsEntry $ :code
         quote $ ns app.comp.container $ :require
           respo.core :refer $ defcomp div button <> create-element
